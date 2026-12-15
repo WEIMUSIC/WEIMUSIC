@@ -3543,7 +3543,8 @@ renderShop=function(){if(!["gacha","dex","mine","tch","acc","ava"].includes(STAB
  c.innerHTML=h;if(STAB==="gacha")gachaFill();
  c.oninput=e=>{const t=e.target;if(t.dataset.cn!=null)CCFG.cards[+t.dataset.cn].n=t.value.trim();if(t.dataset.cd!=null)CCFG.cards[+t.dataset.cd].d=t.value.trim();if(t.dataset.cr!=null)CCFG.cards[+t.dataset.cr].r=t.value;if(t.id==="mcprice")CCFG.price=Math.max(10,Math.min(5000,Math.round(+t.value||100)))};
  c.onchange=c.oninput;
- c.onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ c.onclick=e=>{const sp=e.target.closest("[data-spuse]");if(sp){PF.av=sp.dataset.spuse;LS.set("rgProf",PF);try{hubRefresh()}catch(x){}toast("🖼 已換成新頭像！");return renderShop()}
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.st){if(!["gacha","dex","mine","tch","acc","ava"].includes(d.st))return;STAB=d.st;return renderShop()}
   if(d.tlogin){const bt=b;bt.disabled=true;tLogin(($("tem").value||"").trim(),$("tpw").value).then(ok=>{if(ok){vcSync(true);renderShop()}else{bt.disabled=false;$("tmsg").textContent="登入失敗，請檢查信箱和密碼。"}});return}
   if(d.tout){TAUTH=null}

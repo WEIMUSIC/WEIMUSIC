@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:'Noto Sans TC',system-ui,sans-serif;color:var(--ink);
-  background:radial-gradient(circle at 20% 10%,#f6e7ff 0,transparent 40%),radial-gradient(circle at 85% 90%,#e3ecff 0,transparent 45%),linear-gradient(#fbf6ff,#f1e8ff);}
+  background:url(house-bg.webp) center bottom/cover no-repeat fixed,linear-gradient(#fbf6ff,#f1e8ff);}
 #menu{min-height:100%;display:flex;flex-direction:column}
 header{text-align:center;padding:4vh 16px 2vh;position:relative}
 h1{margin:0;font-size:clamp(30px,5.5vw,56px);font-weight:900;letter-spacing:.08em;color:#5b2d9e;text-shadow:0 3px 0 #e2d0ff}
@@ -19,8 +19,8 @@ h1{margin:0;font-size:clamp(30px,5.5vw,56px);font-weight:900;letter-spacing:.08e
 .spark{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .spark i{position:absolute;font-style:normal;font-size:24px;opacity:.5;animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.1;transform:scale(.7) rotate(20deg)}}
-main{max-width:1100px;width:100%;margin:0 auto;padding:6px 20px 60px;flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px 20px;padding-top:10px}
+main{max-width:980px;width:100%;margin:0 auto;padding:6px 20px 60px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px 20px;padding-top:10px;margin-top:9vh}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;animation:fl 4.4s ease-in-out infinite}
 .card:nth-child(2){animation-delay:-1.1s}.card:nth-child(3){animation-delay:-2.2s}.card:nth-child(4){animation-delay:-3.3s}
 @keyframes fl{50%{transform:translateY(-10px)}}
@@ -66,8 +66,7 @@ main{max-width:1100px;width:100%;margin:0 auto;padding:6px 20px 60px;flex:1}
    url 留空 ''，卡片會顯示「即將推出」並且不能點。                       */
 const GAMES=[
   {icon:'🫧',name:'唱名泡泡',desc:'唱名泡泡掉下來，跟著節奏點出正確的音！',url:'https://weimusic.github.io/NOTE-GAME/',color:'#2e86de',tag:'個人'},
-  {icon:'🎲',name:'學樂大富翁',desc:'擲骰子、答反覆記號的題目，買地蓋房子！',url:'https://weimusic.github.io/repeat-signs/',color:'#e4572e',tag:'分組・平板'},
-  {icon:'🗺️',name:'音樂搶地盤',desc:'五隊搶星星地圖，答對就能佔領地盤！',url:'',color:'#8e5cd9',tag:'分組'},
+  {icon:'🎲',name:'學樂大富翁',desc:'擲骰子、答題買地蓋房子，還能玩五隊搶地盤！',url:'https://weimusic.github.io/repeat-signs/',color:'#e4572e',tag:'分組・平板'},
   {icon:'🔍',name:'音樂解謎室',desc:'解開簡譜、唱名和五線譜的密碼！',url:'',color:'#e0a100',tag:'小隊'}
 ];
 const $=id=>document.getElementById(id);

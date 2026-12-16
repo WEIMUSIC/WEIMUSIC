@@ -20,7 +20,7 @@ h1{margin:0;font-size:clamp(30px,5.5vw,56px);font-weight:900;letter-spacing:.08e
 .spark i{position:absolute;font-style:normal;font-size:24px;opacity:.5;animation:tw 3s ease-in-out infinite}
 @keyframes tw{50%{opacity:.1;transform:scale(.7) rotate(20deg)}}
 main{max-width:980px;width:100%;margin:0 auto;padding:6px 20px 60px;flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px 20px;padding-top:10px;margin-top:9vh}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:34px 20px;padding-top:10px;margin-top:5vh}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;animation:fl 4.4s ease-in-out infinite}
 .card:nth-child(2){animation-delay:-1.1s}.card:nth-child(3){animation-delay:-2.2s}.card:nth-child(4){animation-delay:-3.3s}
 @keyframes fl{50%{transform:translateY(-10px)}}
@@ -41,6 +41,10 @@ main{max-width:980px;width:100%;margin:0 auto;padding:6px 20px 60px;flex:1}
 .card.soon{cursor:not-allowed;animation:none}
 .card.soon .orb{filter:grayscale(.85) brightness(1.05);opacity:.6}
 .card.soon .nm,.card.soon .ds{opacity:.6}.card.soon .go{background:#aaa}
+.orbimg{width:clamp(190px,21vw,250px);height:auto;display:block;filter:drop-shadow(0 14px 16px rgba(60,30,110,.28));transition:transform .15s,filter .15s}
+.card:hover .orbimg{transform:scale(1.06);filter:drop-shadow(0 0 22px var(--c)) drop-shadow(0 14px 16px rgba(60,30,110,.28))}
+.card:active .orbimg{transform:scale(.97)}
+.card.soon .orbimg{filter:grayscale(.85) brightness(1.05) drop-shadow(0 14px 16px rgba(60,30,110,.2));opacity:.65}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
 #play{position:fixed;inset:0;display:none;flex-direction:column;background:#fff;z-index:5}
 #play.on{display:flex}
@@ -65,13 +69,13 @@ main{max-width:980px;width:100%;margin:0 auto;padding:6px 20px 60px;flex:1}
 /* ===== 音樂遊樂場的遊戲清單：要新增或修改，改這裡就好 =====
    url 留空 ''，卡片會顯示「即將推出」並且不能點。                       */
 const GAMES=[
-  {icon:'🫧',name:'唱名泡泡',desc:'唱名泡泡掉下來，跟著節奏點出正確的音！',url:'https://weimusic.github.io/NOTE-GAME/',color:'#2e86de',tag:'個人'},
-  {icon:'🎲',name:'學樂大富翁',desc:'擲骰子、答題買地蓋房子，還能玩五隊搶地盤！',url:'https://weimusic.github.io/repeat-signs/',color:'#e4572e',tag:'分組・平板'},
-  {icon:'🔍',name:'音樂解謎室',desc:'解開簡譜、唱名和五線譜的密碼！',url:'',color:'#e0a100',tag:'小隊'}
+  {img:'orb-bubble.webp',icon:'🫧',name:'唱名泡泡',desc:'唱名泡泡掉下來，跟著節奏點出正確的音！',url:'https://weimusic.github.io/NOTE-GAME/',color:'#2e86de',tag:'個人'},
+  {img:'orb-dice.webp',icon:'🎲',name:'學樂大富翁',desc:'擲骰子、答題買地蓋房子，還能玩五隊搶地盤！',url:'https://weimusic.github.io/repeat-signs/',color:'#e4572e',tag:'分組・平板'},
+  {img:'orb-puzzle.webp',icon:'🔍',name:'音樂解謎室',desc:'解開簡譜、唱名和五線譜的密碼！',url:'',color:'#e0a100',tag:'小隊'}
 ];
 const $=id=>document.getElementById(id);
 $('games').innerHTML=GAMES.map((g,i)=>`<button class="card${g.url?'':' soon'}" data-i="${i}" style="--c:${g.color}" ${g.url?'':'aria-disabled="true"'}>
-  ${g.tag?`<span class="tag">${g.tag}</span>`:''}<div class="orb"><span class="ico">${g.icon}</span></div><div class="base"></div><div class="nm">${g.name}</div><div class="ds">${g.desc}</div>
+  ${g.tag?`<span class="tag">${g.tag}</span>`:''}<img class="orbimg" src="${g.img}" alt="${g.name}" draggable="false"><div class="nm">${g.name}</div><div class="ds">${g.desc}</div>
   <span class="go">${g.url?'開始玩 ▶':'即將推出'}</span></button>`).join('');
 $('games').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const g=GAMES[+b.dataset.i];if(!g.url)return;
   $('gname').textContent=g.icon+' '+g.name;$('gnew').href=g.url;$('gf').src=g.url;$('play').classList.add('on');};

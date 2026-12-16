@@ -2249,7 +2249,7 @@ function pnTone(f,when,dur,vel){const o=ac.createOscillator(),o2=ac.createOscill
  g.gain.setValueAtTime(.0001,when);g.gain.linearRampToValueAtTime(vel,when+.008);g.gain.exponentialRampToValueAtTime(vel*.4,when+.3);g.gain.exponentialRampToValueAtTime(.0001,end);
  o.connect(g);o2.connect(g2);o3.connect(g3);g2.connect(g);g3.connect(g);g.connect(lp);lp.connect(ac.destination);[o,o2,o3].forEach(n=>{n.start(when);n.stop(end+.05)})}
 function accSched(t){if(!G||!G.acc||!ACCON)return;const s=sec();while(G.ai<G.acc.length){const o=G.acc[G.ai],w=G.t0+(o.b+G.ci)*s;if(w>t+.25)break;if(w>=t-.05)o.k==="p"?pnTone(freq(o.n-12),Math.max(w,t),o.d*s*.95,.2):recTone(freq(o.n),Math.max(w,t),Math.max(.1,o.d*s*.92),o.k==="q"?.4:1);G.ai++}}
-function update(){const t=ac.currentTime,b=(t-LATf()-G.t0)/sec()-G.ci,pb=G.beat,N=G.notes.length,dt=Math.min(.1,Math.max(0,t-G.lt));G.lt=t;G.beat=b;accSched(t);
+function update(){const t=ac.currentTime,pn0=performance.now();if(!G.ck||G.ck.a!==t)G.ck={a:t,p:pn0};const ts=Math.min(t+.05,G.ck.a+(pn0-G.ck.p)/1e3),pb=G.beat,b=Math.max((ts-LATf()-G.t0)/sec()-G.ci,pb),N=G.notes.length,dt=Math.min(.1,Math.max(0,t-G.lt));G.lt=t;G.beat=b;accSched(t);
  const mt=+$("metro").value,bs=G.bs||1,per=bs===.5?6:bs>1?2:mt;if(mt){if(G.nb==null)G.nb=Math.ceil(b/bs-1e-6);while(G.nb*bs<G.total){const tt=G.t0+(G.nb*bs+G.ci)*sec();if(tt>t+.15)break;if(tt>=t-.03){const k=((G.nb%per)+per)%per;tick(per===6?k%3===0:k===0,tt)};G.nb++}}else G.nb=null;
  $("count").textContent=b<0?(b<-G.ci?"":Math.ceil(-b/(G.cb||G.bs||1)-1e-9)):"";
  ACX=null;if(G.acc&&ACCON){const xs=[];for(const o of G.acc){if(o.b>b+.3)break;if(o.b-.05<=b&&b<o.b+o.d+.15&&o.k!=="p"&&o.n)xs.push(o.n)}if(xs.length){const ce=curNote(b)||G.notes.find(q=>q.b>=b);ACX=xs.filter(m=>!ce||Math.abs(m-ce.n)>=1)}}
@@ -2471,7 +2471,16 @@ function shBuild(){const S=shFor(G.name),R={notes:[],bars:[],dyn:[],br:[],hp:[],
  [A,B].forEach(L=>L.forEach((o,i)=>{const nx=L[i+1];if(o.d===.75&&nx&&nx.d===.25&&Math.abs(o.b+.75-nx.b)<1e-6&&nx.v===o.v){nx.dx=-17;R.groups.push({w:0,e:nx.b+.25,notes:[o,nx],v:o.v,pair:true})}}));
  R.groups=R.groups.filter(g=>{if(g.notes.length<2)return false;const f=g.notes[0];g.dir=f.v==="B"?1:(R.two&&f.b>=R.sp?-1:(g.notes.reduce((a,o)=>a+o.st,0)/g.notes.length>=34?1:-1));g.notes.forEach(o=>{o.g=g;o.sd=g.dir});return true});
  R.notes=A.concat(B).sort((x,y)=>x.b-y.b);R.A=A;R.B=B;return R}
+// 6/8 數拍：譜面下方標 1 2 3 4 5 6（1、4 是大拍），位置與節拍器、音符用同一個時間軸
+function beatNums(b,hx,ppb,sb,W){
+ const k0=Math.floor((b-hx/ppb)*2)-1,k1=Math.ceil((b+(W-hx)/ppb)*2)+1;cx.save();cx.textAlign="center";cx.textBaseline="middle";
+ for(let k=k0;k<=k1;k++){const bt=k*.5;if(bt<-G.ci-.01||bt>G.total+.01)continue;const x=hx+(bt-b)*ppb;if(x<-20||x>W+20)continue;
+  const n=((k%6)+6)%6+1,st=n===1||n===4,near=Math.abs(b-bt)<.09;
+  if(near&&!RM){cx.fillStyle="rgba(255,200,40,.75)";cx.beginPath();cx.arc(x,sb+22,st?16:12,0,7);cx.fill()}
+  cx.fillStyle=st?"#a8480a":"#9a8a63";cx.font=(st?"900 22px ":"700 15px ")+'"Noto Sans TC",sans-serif';cx.fillText(n,x,sb+22)}
+ cx.restore()}
 function sheetDraw(b,hx,ppb,sb,yy,W,pg,BH,H){
+ if(G.cb>1)beatNums(b,hx,ppb,sb,W);
  if(!G.shx)G.shx=shBuild();const R=G.shx,X=t=>hx+(t-b)*ppb,INK="#1c1c1c",BLU="#0a96dc",col=o=>o.v==="B"?BLU:INK,TOP=sb-72,L=56;
  // 小節線
  cx.strokeStyle="#333";cx.lineWidth=2;

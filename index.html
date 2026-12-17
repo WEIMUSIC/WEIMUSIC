@@ -2471,11 +2471,12 @@ function shBuild(){const S=shFor(G.name),R={notes:[],bars:[],dyn:[],br:[],hp:[],
  [A,B].forEach(L=>L.forEach((o,i)=>{const nx=L[i+1];if(o.d===.75&&nx&&nx.d===.25&&Math.abs(o.b+.75-nx.b)<1e-6&&nx.v===o.v){nx.dx=-17;R.groups.push({w:0,e:nx.b+.25,notes:[o,nx],v:o.v,pair:true})}}));
  R.groups=R.groups.filter(g=>{if(g.notes.length<2)return false;const f=g.notes[0];g.dir=f.v==="B"?1:(R.two&&f.b>=R.sp?-1:(g.notes.reduce((a,o)=>a+o.st,0)/g.notes.length>=34?1:-1));g.notes.forEach(o=>{o.g=g;o.sd=g.dir});return true});
  R.notes=A.concat(B).sort((x,y)=>x.b-y.b);R.A=A;R.B=B;return R}
-// 6/8 數拍：譜面下方標 1 2 3 2 2 3（第 1、4 個是大拍），位置與節拍器、音符用同一個時間軸
+// 6/8 數拍：譜面下方標 1 2 3 2 2 3（第 1、4 個是大拍）；小節內有連結線時改標 1–6，位置與節拍器、音符用同一個時間軸
 function beatNums(b,hx,ppb,sb,W){
+ if(!G.shx)G.shx=shBuild();if(!G.tbars){G.tbars=new Set();G.shx.notes.forEach(o=>{if(o.tie){G.tbars.add(Math.floor(o.b/3+1e-9));G.tbars.add(Math.floor((o.b+o.d)/3+1e-9))}})}const TB=G.tbars;
  const k0=Math.floor((b-hx/ppb)*2)-1,k1=Math.ceil((b+(W-hx)/ppb)*2)+1;cx.save();cx.textAlign="center";cx.textBaseline="middle";
  for(let k=k0;k<=k1;k++){const bt=k*.5;if(bt<-G.ci-.01||bt>G.total+.01)continue;const x=hx+(bt-b)*ppb;if(x<-20||x>W+20)continue;
-  const ix=((k%6)+6)%6,n=[1,2,3,2,2,3][ix],st=ix===0||ix===3,near=Math.abs(b-bt)<.09;
+  const ix=((k%6)+6)%6,n=TB.has(Math.floor(bt/3+1e-9))?ix+1:[1,2,3,2,2,3][ix],st=ix===0||ix===3,near=Math.abs(b-bt)<.09;
   if(near&&!RM){cx.fillStyle="rgba(255,200,40,.75)";cx.beginPath();cx.arc(x,sb+22,st?16:12,0,7);cx.fill()}
   cx.fillStyle=st?"#a8480a":"#9a8a63";cx.font=(st?"900 22px ":"700 15px ")+'"Noto Sans TC",sans-serif';cx.fillText(n,x,sb+22)}
  cx.restore()}

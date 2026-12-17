@@ -2258,7 +2258,7 @@ function update(){const t=ac.currentTime,pn0=performance.now();if(!G.ck||G.ck.a!
  if(G.hd){const o=G.hd;if(b<o.b+o.d-.12){o.on=!!isOn(o);if(o.on){o.hold+=dt;const add=60*dt*mult();G.score+=add;if(!RM&&Math.random()<.5)spark(G.hx+10,ly(o.st)+(Math.random()-.5)*30,o.c)}}else endHold()}
  while(G.i<N&&b>G.notes[G.i].b+G.notes[G.i].w)miss(G.notes[G.i++]);
  const o=G.notes[G.i];
- if(o&&m&&G.armed&&G.stb>=SP().s&&b>=o.b-Math.min(o.w,.2)&&isOn(o)){hit(o,b-o.b,b);G.i++;G.armed=false}
+ if(o&&m&&G.armed&&G.stb>=SP().s&&b>=o.b-Math.min(o.w,(G.notes[G.i-1]&&G.notes[G.i-1].n===o.n)?.1:.2)&&isOn(o)){hit(o,b-o.b,b);G.i++;G.armed=false}
  const cn=curNote(b),up=cn||G.notes.find(x=>x.b>b),key=(cn?"n":"u")+(up?up.b:"x");
  if(key!==G.fk){G.fk=key;fing(up,up&&nextAfter(up),!cn)}
  const tg=G.hd||cn||(o&&b>=o.b-1?o:null),hs=m?"🎤 "+NM[m%12]+(tg?(isOn(tg)?" ✓":FM<tg.n?" ↑再高一點":" ↓再低一點"):""):"";
